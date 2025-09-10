@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LEVEL-UP GAMER • Productos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="index.html">LEVEL-UP GAMER</a>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="carrito.html">Carrito</a>
+        <a href="login.html">Iniciar sesión</a>
+        <a href="registro.html">Registrarse</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="section-title">Catálogo</h1>
+
+    <!-- Filtro de categorías -->
+    <select id="category-filter" class="btn" aria-label="Filtrar por categoría">
+      <option value="">Selecciona una categoría</option>
+      <option value="Juegos de Mesa">Juegos de mesa</option>
+      <option value="Accesorios">Accesorios</option>
+      <option value="Consolas">Consolas</option>
+      <option value="Computadores Gamers">PCs</option>
+      <option value="Poleras Personalizadas">Ropa</option>
+    </select>
+
+    <section id="listado-productos" class="grid" aria-label="Listado de productos"></section>
+  </main>
+
+  <footer class="footer"><div class="container">&copy; 2025 LEVEL-UP GAMER</div></footer>
+
+  <script src="script.js"></script>
+
+  <script>
+    const categoryFilter = document.getElementById('category-filter');
+    categoryFilter.addEventListener('change', () => {
+      const selectedCategory = categoryFilter.value;
+      renderProducts("#listado-productos", selectedCategory);
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderProducts("#listado-productos"); 
+    });
+  </script>
+</body>
+</html>
+

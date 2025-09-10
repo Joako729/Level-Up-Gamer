@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LEVEL-UP GAMER • Carrito</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="index.html">LEVEL-UP GAMER</a>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="carrito.html">Carrito</a>
+        <a href="login.html">Iniciar sesión</a>
+        <a href="registro.html">Registrarse</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="section-title">Tu Carrito</h1>
+    <section id="cart-items" class="grid" aria-label="Listado de productos en el carrito"></section>
+    <div class="cart-total">
+      <span>Total</span><span id="cart-total-amount">0</span>
+    </div>
+    <button id="btn-clear-cart" class="btn mt-3">Vaciar carrito</button>
+    <button id="btn-checkout" class="btn mt-3">Finalizar compra</button>
+
+    <section id="reviews-section">
+      <h2 class="section-title">Deja tu reseña</h2>
+      <form id="review-form">
+        <label for="review-text">Tu reseña:</label>
+        <textarea id="review-text" placeholder="Escribe tu reseña aquí..." required></textarea>
+        <button type="submit" class="btn mt-3">Enviar reseña</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="footer"><div class="container">&copy; 2025 LEVEL-UP GAMER</div></footer>
+
+  <script src="script.js"></script>
+  <script>
+    function updateCartUI() {
+      const cartItemsContainer = document.getElementById('cart-items');
+      const cartTotalAmount = document.getElementById('cart-total-amount');
+      const cart = getCart();
+
+      cartItemsContainer.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = "<p>El carrito está vacío.</p>";
+        cartTotalAmount.textContent = "$0";
+        return;
+      }
+
+      cart.forEach(item => {
+        const product = PRODUCTS.find(p => p.id === item.id);
+        if (!product) return;
+
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML = `
+          <div class="cart-item-details">
+            <img src="${product.img}" alt="${product.name}" class="cart-item-img">
+            <div>
+              <span class="cart-item-name">${product.name}</span>
+              <p class="cart-item-price">${formatCLP(product.price)}<span class="small"> x${item.qty}</span></p>
+              <p class="cart-item-discount">${product.onSale ? `Descuento: ${Math.round((product.discount || 0.20) * 100)}%` : "Sin descuento"}</p>
+            </div>
+          </div>
+          <button class="btn" style="padding:6px 10px" aria-label="Quitar" data-id="${item.id}">–</button>
+        `;
+
+        row.querySelector("button").addEventListener("click", () => removeFromCart(item.id));
+
+        cartItemsContainer.appendChild(row);
+      });
+
+      cartTotalAmount.textContent = formatCLP(cartTotal());
+    }
+
+    document.getElementById('btn-clear-cart').addEventListener('click', () => {
+      saveCart([]);
+      updateCartUI();
+    });
+
+    document.getElementById('btn-checkout').addEventListener('click', () => {
+      alert("Proceso de compra no disponible en esta demo.");
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateCartUI();
+    });
+  </script>
+
+  
+</body>
+</html>

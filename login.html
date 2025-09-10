@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LEVEL-UP GAMER • Iniciar sesión</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="index.html">LEVEL-UP GAMER</a>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="carrito.html">Carrito</a>
+        <a href="login.html">Iniciar sesion</a>
+        <a href="registro.html">Registrarse</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="section-title">Iniciar sesion</h1>
+    <form id="form-login" novalidate>
+      <label for="correo">Correo</label>
+      <input type="email" id="correo" name="correo" maxlength="100" placeholder="usuario@duoc.cl" required>
+      <div id="err-login-email" class="error">Correo invalido.</div>
+
+      <label for="password">Contraseña (Hasta 10 digitos)</label>
+      <input type="password" id="password" name="password" minlength="4" maxlength="10" required>
+      <div id="err-login-pass" class="error">Contraseña invalida.</div>
+
+      <button class="btn mt-3" type="submit">Entrar</button>
+    </form>
+  </main>
+
+  <footer class="footer"><div class="container">&copy; 2025 LEVEL-UP GAMER</div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LEVEL-UP GAMER • Registro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="index.html">LEVEL-UP GAMER</a>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="carrito.html">Carrito</a>
+        <a href="login.html">Iniciar sesión</a>
+        <a href="registro.html">Registrarse</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="section-title">Crear cuenta</h1>
+    <form id="form-registro" novalidate>
+      <div class="form-row">
+        <div>
+          <label for="run">RUN (sin puntos ni guion)</label>
+          <input type="text" id="run" name="run" placeholder="19011022K" maxlength="9" required>
+          <div id="err-run" class="error">RUN inválido.</div>
+        </div>
+        <div>
+          <label for="correo">Correo</label>
+          <input type="email" id="correo" name="correo" maxlength="100" placeholder="usuario@duoc.cl" required>
+          <div id="err-correo" class="error">Correo invalido.</div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" maxlength="50" required>
+          <div id="err-nombre" class="error">Nombre requerido.</div>
+        </div>
+        <div>
+          <label for="apellidos">Apellidos</label>
+          <input type="text" id="apellidos" name="apellidos" maxlength="100" required>
+          <div id="err-apellidos" class="error">Apellidos requeridos.</div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="password">Contraseña (Hasta 10 digitos)</label>
+          <input type="password" id="password" name="password" minlength="4" maxlength="10" required>
+          <div id="err-password" class="error">Contraseña invalida.</div>
+        </div>
+        <div>
+          <label for="edad">Edad</label>
+          <input type="number" id="edad" name="edad" min="18" max="120" placeholder="18" required>
+          <div id="err-edad" class="error">Debes ser mayor de 18 años.</div>
+        </div>
+      </div>
+
+      <button class="btn" type="submit">Crear cuenta</button>
+    </form>
+  </main>
+
+  <footer class="footer"><div class="container">&copy; 2025 LEVEL-UP GAMER</div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
